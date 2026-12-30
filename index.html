@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0c0c0c">
+<title>Mahesh Kachave | Embedded Firmware Engineer</title>
+<meta name="description" content="Embedded firmware engineer and E&TC student. STM32, FreeRTOS, CAN, embedded Linux and industrial automation.">
+<link rel="preload" href="copper-matrix.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="#home"><span class="brand-chip">MK</span><span>MAHESH KACHAVE<small>EMBEDDED FIRMWARE</small></span></a><button class="menu" aria-label="Toggle navigation" aria-expanded="false">MENU ☰</button><div class="navlinks"><a href="#projects">Projects</a><a href="#lab">Lab</a><a href="#skills">Skills</a><a href="#about">About</a><a class="nav-cta" href="#contact">Contact</a></div></nav><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+<section id="home" class="hero wrap">
+<div class="hero-copy">
+<div class="eyebrow"><span class="dot"></span> EMBEDDED SYSTEMS / PUNE, INDIA</div>
+<h1>Mahesh<br><span>Kachave<span class="cursor">_</span></span></h1>
+<p class="role">Embedded Firmware Engineer</p>
+<p class="intro">I develop firmware that connects sensors, microcontrollers and real-time systems. My work spans register-level STM32 development, industrial pressure control and vehicle communication.</p>
+<div class="actions"><a class="btn primary" href="#projects">Explore my projects</a><a class="btn outline" href="#lab">Open the hardware lab</a></div>
+<p class="hero-hint">Hover a pin, click an output or tap the chip to run one counter cycle (about 64 seconds).</p><div class="hero-bottom mono"><span>STM32 / ARM CORTEX-M</span><span>FREERTOS</span><span>CAN</span></div>
+</div>
+<div class="board-panel">
+<div class="panel-top"><span>STM32F446RE <span class="workbench-type">/ SIGNAL EXPLORER</span></span><span id="hero-state" class="hero-state"><i></i> IDLE</span></div>
+<div class="board-stage"><canvas id="board" tabindex="0" aria-label="Interactive STM32 schematic. Hover and click a pin or trace. Use arrow keys to select a pin and Enter to activate it." width="760" height="530"></canvas><div id="pin-tooltip" class="pin-tooltip" hidden><strong id="pin-title"></strong><span id="pin-description"></span></div></div><div class="pin-inspector" id="pin-inspector"><strong id="inspect-name">SIGNAL INSPECTOR</strong><span id="inspect-description">Hover a trace to inspect GPIO, ADC or communication signals. Click to interact.</span></div>
+<div class="panel-foot"><span>GPIOA · ODR</span><div id="hero-pin-values" class="mini-leds"></div><div class="hero-register"><span id="hero-binary">0b00100100</span><span id="hero-hex">0x24</span></div><button id="hero-run" class="micro-btn">Run demo</button></div>
+<div class="console" role="log" aria-label="Simulation event log"><div id="hero-console"></div></div><div class="signal-note">Illustrative signal map · not a physical pinout</div>
+</div>
+</section>
+<div class="tech-strip"><div class="wrap strip-inner"><span>BARE-METAL C</span><span>STM32 / ESP8266</span><span>REAL-TIME OS</span><span>CAN / SPI / I²C / UART</span><span>LINUX / RENODE</span></div></div>
+<section id="projects" class="section wrap">
+<div class="section-head"><div><p class="eyebrow">// SELECTED WORK</p><h2>Systems I build<span>.</span></h2></div><p>Firmware, real-time control and networked hardware. Explore the design and implementation of each system.</p></div>
+<div class="filters" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All projects</button><button class="filter" data-filter="connectivity" aria-pressed="false">Connectivity</button><button class="filter" data-filter="control" aria-pressed="false">Control & RTOS</button><button class="filter" data-filter="firmware" aria-pressed="false">Firmware</button><button class="filter" data-filter="iot" aria-pressed="false">IoT</button></div>
+<div class="project-grid" id="project-grid"></div>
+</section>
+<section id="lab" class="section lab-section"><div class="wrap"><div class="section-head"><div><p class="eyebrow">// INTERACTIVE ENGINEERING</p><h2>Hardware lab<span>.</span></h2></div><p>Try three browser-based demonstrations of the embedded concepts I work with. These are educational simulations, not live hardware readings.</p></div>
+<div class="lab"><div class="lab-header"><span class="mono"><i class="dot"></i> SIMULATION ONLINE</span><div class="tabs" role="tablist" aria-label="Hardware lab modules"><button role="tab" id="tab-gpio" aria-selected="true" aria-controls="lab-content" data-lab="gpio" class="active">GPIO</button><button role="tab" id="tab-can" aria-selected="false" aria-controls="lab-content" data-lab="can">CAN Gateway</button><button role="tab" id="tab-rtos" aria-selected="false" aria-controls="lab-content" data-lab="rtos">FreeRTOS</button></div></div><div id="lab-content" role="tabpanel" aria-labelledby="tab-gpio"></div></div>
+</div></section>
+<section id="skills" class="section wrap"><div class="section-head"><div><p class="eyebrow">// TECHNICAL TOOLKIT</p><h2>Skills & tools<span>.</span></h2></div><p>Explore the technologies I use to develop and debug embedded firmware. Hover or focus a card to see its signal animation.</p></div><div class="skills-grid" id="skills-grid"></div></section>
+<section id="about" class="section wrap about">
+<div><p class="eyebrow">// ABOUT ME</p><h2>Engineering at the<br>hardware level<span>.</span></h2><p class="about-copy">I am pursuing a B.Tech in Electronics & Telecommunication Engineering at Vishwakarma Institute of Information Technology, Pune (2023–2027). I am interested in low-level firmware, deterministic real-time systems, device drivers and automotive communication.</p><p class="about-copy">I enjoy breaking down hardware behavior, understanding what happens inside registers and peripherals, and turning that understanding into reliable firmware.</p><div class="edu"><span class="mono">EDUCATION</span><div><strong>B.Tech · Electronics & Telecommunication</strong><small>VIIT Pune · 2023–2027</small></div><strong>8.49 <small>CGPA</small></strong></div></div>
+<div class="research"><p class="eyebrow">// LEARNING & RESEARCH</p><article><span class="label">PUBLISHED · MAY 2025</span><h3>Automatic Power Factor Correction Using AT89C52 Microcontroller and Capacitive Banks</h3><p>JETIR · Volume 12, Issue 5</p></article><article><span class="label">MANUSCRIPT SUBMITTED</span><h3>AgriSafe: Multimodal Edge-AI for Onion Storage Spoilage Detection</h3><p>Contributed to hardware interfacing and embedded programming for an early-warning storage monitoring system.</p></article><article><span class="label">CERTIFICATION</span><h3>Embedded Software Development with C</h3><p>Coursera Specialization</p></article></div>
+</section>
+<section id="contact" class="section wrap contact"><div><p class="eyebrow">// CONNECT</p><h2>Let's talk firmware<span>.</span></h2><p>Interested in embedded development, automotive electronics, and real-time systems opportunities.</p><a class="btn primary" href="mailto:maheshkachave300@gmail.com">Send me an email</a></div><div class="contact-links"><a href="https://github.com/MaheshK2609" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>github.com/MaheshK2609</small></a><a href="https://linkedin.com/in/mahesh-kachave" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>linkedin.com/in/mahesh-kachave</small></a><button id="copy-email"><span>Email</span><small>maheshkachave300@gmail.com</small><span class="copy-label">Copy</span></button><span id="copy-feedback" role="status"></span></div></section>
+</main>
+<footer><div class="wrap footer"><span>© <span id="year">2026</span> Mahesh Kachave</span><span class="mono">BUILT FOR HARDWARE PEOPLE</span><a href="#home">Back to top ↑</a></div></footer>
+<dialog id="project-dialog"><div class="dialog-top"><span class="mono">PROJECT FILE</span><button id="close-dialog" aria-label="Close project details">×</button></div><div id="dialog-content"></div></dialog>
+<script></script>
+</body></html>
