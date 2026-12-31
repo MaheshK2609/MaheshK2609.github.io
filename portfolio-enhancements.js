@@ -17,3 +17,76 @@ host.innerHTML='<section class="case-intro"><p class="eyebrow">'+e(p.label)+'</p
 mediaFallback(host);reveal(host);}
 if($('#case-content'))detail();else main();
 })();
+
+// Scroll-triggered hand lettering and a unified Smart Dustbin evidence group.
+(()=>{'use strict';
+ const style=document.createElement('style');
+ style.textContent=`
+ .section-ink{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0 5px 0 0;margin:5px 0 0;color:#ff8958;cursor:pointer;max-width:100%;vertical-align:middle}
+ .section-ink svg{height:39px;max-width:100%;overflow:visible;display:block}
+ .section-ink .letter-stroke{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+ .section-ink .letter-underline{stroke-width:1.05;opacity:.72}
+ .section-ink .section-pen{opacity:0;pointer-events:none;transition:opacity .15s}
+ .section-ink.writing .section-pen{opacity:1}
+ .section-ink .section-replay{width:15px;height:15px;opacity:0;color:#aa8270;transition:opacity .18s}
+ .section-ink:hover .section-replay,.section-ink:focus-visible .section-replay{opacity:1}
+ .section-ink:focus-visible{outline:1px dashed #ff8958;outline-offset:4px}
+ .dustbin-evidence{grid-column:span 2;min-width:0;border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:border-color .2s}
+ .dustbin-evidence:hover{border-color:var(--mint)}
+ .dustbin-evidence-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
+ .dustbin-evidence-head h3{font-size:18px;line-height:1.35;margin:4px 0 0}
+ .dustbin-evidence-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dustbin-evidence-pair .evidence-card{border:0;background:none;opacity:1;transform:none;transition:none;min-width:0}
+ .dustbin-evidence-pair .evidence-card+.evidence-card{border-left:1px solid var(--line)}
+ .dustbin-evidence-pair .evidence-card h3{font-size:15px}
+ .case-page .dustbin-evidence{grid-column:1/-1}
+ @media(max-width:620px){.dustbin-evidence{grid-column:1/-1}.dustbin-evidence-pair{grid-template-columns:1fr}.dustbin-evidence-pair .evidence-card+.evidence-card{border-left:0;border-top:1px solid var(--line)}}
+ @media(hover:none){.section-ink .section-replay{opacity:.8}}
+ @media(prefers-reduced-motion:reduce){.section-ink .section-pen,.section-ink .section-replay{display:none!important}}
+ `;
+ document.head.append(style);
+ // Original monoline letterforms. Each stroke is traced by the pen nib.
+ const letters={
+ b:[19,'M2 27 Q5 16 7 7 Q9 3 11 5 Q13 11 7 20 L4 30 Q8 20 13 20 Q19 20 16 27 Q13 34 6 31 L19 29'],
+ u:[19,'M4 19 Q0 28 4 31 Q8 34 14 21 L13 29 Q13 33 19 29'],
+ i:[11,'M4 20 Q1 29 4 31 Q7 33 11 29','M6 14 l.4 -.7'],
+ l:[11,'M3 28 Q8 14 9 7 Q10 3 7 5 Q2 9 1 25 Q0 34 11 29'],
+ d:[20,'M15 20 Q6 17 3 25 Q0 32 6 32 Q12 31 16 20 Q20 9 20 5 Q18 14 14 27 Q12 34 20 29'],
+ t:[17,'M10 9 Q5 20 5 27 Q4 33 11 31 L17 27','M1 19 Q10 17 17 18'],
+ e:[16,'M2 26 Q13 26 13 21 Q12 17 7 20 Q0 24 4 30 Q8 34 16 28'],
+ s:[15,'M3 22 Q9 17 13 20 Q6 24 8 26 Q15 28 10 31 Q5 34 0 29 L15 29'],
+ a:[19,'M15 21 Q8 17 4 22 Q0 28 4 31 Q9 34 15 21 L13 29 Q13 33 19 29'],
+ r:[15,'M2 30 Q4 24 6 19 L4 29 Q8 20 12 20 Q15 20 15 24'],
+ n:[19,'M1 30 L6 19 L4 29 Q10 19 14 21 Q18 22 14 29 Q14 33 19 29'],
+ k:[18,'M2 31 Q6 15 8 5','M5 26 L16 19 L8 26 Q14 27 15 31 L18 29'],
+ p:[19,'M1 40 L7 19 Q5 28 7 29 Q11 18 17 21 Q20 25 14 30 Q10 33 6 30 L19 29'],
+ g:[19,'M15 21 Q8 17 4 22 Q0 28 4 31 Q9 34 15 21 L11 35 Q8 42 3 39 Q0 36 11 32 L19 29'],
+ o:[18,'M13 20 Q6 17 3 23 Q0 30 6 32 Q12 34 16 25 Q17 19 12 20 Q11 24 18 27'],
+ ' ':[10],'.':[5,'M2 30 l.3 -.7']
+ };
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ function lettering(heading,phrase){
+   if(!heading||heading.parentElement.querySelector('.section-ink'))return;
+   let x=5;const paths=[];
+   for(const ch of phrase){const glyph=letters[ch];if(!glyph)continue;for(const d of glyph.slice(1))paths.push({d,x});x+=glyph[0]+1;}
+   const width=x+5;
+   paths.push({d:'M4 39 Q'+(width*.55)+' 35 '+(width-11)+' 38 Q'+(width-5)+' 39 '+(width-3)+' 36',x:0,underline:true});
+   const button=document.createElement('button');button.type='button';button.className='section-ink';button.title='Replay handwriting';button.setAttribute('aria-label',phrase+' Replay handwriting');
+   button.innerHTML='<svg viewBox="0 0 '+width+' 44" style="width:'+Math.round(width*.97)+'px" aria-hidden="true" focusable="false">'+paths.map(s=>'<path class="letter-stroke'+(s.underline?' letter-underline':'')+'" data-x="'+s.x+'" transform="translate('+s.x+' 0)" d="'+s.d+'"/>').join('')+'<g class="section-pen"><g transform="rotate(32)"><path d="M-2 -5 L0 0 L2 -5 Z" fill="#ffe4d2"/><rect x="-2" y="-23" width="4" height="18" rx="1" fill="#ff8958" stroke="#f4b394" stroke-width=".5"/><path d="M-2 -19 H2" stroke="#442a1f" stroke-width="2"/></g></g></svg><svg class="section-replay" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7a6.2 6.2 0 1 1 1 7M4 3v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+   heading.after(button);
+   const strokes=[...button.querySelectorAll('.letter-stroke')].map(el=>({el,len:el.getTotalLength(),x:Number(el.dataset.x)}));
+   const total=strokes.reduce((n,s)=>n+s.len,0),pen=button.querySelector('.section-pen');let frame=0,played=false,observer;
+   const hide=()=>strokes.forEach(s=>{s.el.style.strokeDasharray=s.len+' '+s.len;s.el.style.strokeDashoffset=s.len});
+   const finish=()=>{cancelAnimationFrame(frame);strokes.forEach(s=>{s.el.style.removeProperty('stroke-dasharray');s.el.style.removeProperty('stroke-dashoffset')});button.classList.remove('writing')};
+   function write(){if(observer)observer.disconnect();finish();played=true;if(reduce.matches)return;hide();button.classList.add('writing');let start;const duration=Math.min(2600,Math.max(1650,total*5.2));function draw(now){if(reduce.matches){finish();return}if(start===undefined)start=now;const ratio=Math.min(1,(now-start)/duration);let left=ratio*total,point=null;for(const s of strokes){const amount=Math.max(0,Math.min(s.len,left));s.el.style.strokeDashoffset=s.len-amount;if(left>=0&&left<=s.len){const p=s.el.getPointAtLength(amount);point=[p.x+s.x,p.y]}left-=s.len}if(point)pen.setAttribute('transform','translate('+point[0]+' '+point[1]+')');if(ratio<1)frame=requestAnimationFrame(draw);else finish()}frame=requestAnimationFrame(draw)}
+   button.addEventListener('click',write);
+   if(!reduce.matches&&'IntersectionObserver' in window){hide();observer=new IntersectionObserver(entries=>{if(!played&&entries.some(e=>e.isIntersecting))write()},{threshold:.55});observer.observe(button)}
+   reduce.addEventListener?.('change',()=>{if(reduce.matches){if(observer)observer.disconnect();finish()}});
+ }
+ [['#projects .section-head h2','build it.'],['#lab .section-head h2','test it.'],['#skills .section-head h2','learn it.'],['#journey .section-head h2','keep going.']].forEach(([selector,phrase])=>lettering(document.querySelector(selector),phrase));
+ // The project's four development stages remain one case study, with two evidence items inside one card.
+ function groupEvidence(){document.querySelectorAll('.evidence-grid').forEach(grid=>{if(grid.querySelector('.dustbin-evidence'))return;const cards=[...grid.querySelectorAll(':scope > .evidence-card')].filter(card=>card.querySelector('img')?.alt==='Level 1 dashboard result'||card.querySelector('img')?.alt==='Level 2 scheduling and Echo timing');if(cards.length!==2)return;const group=document.createElement('article');group.className='dustbin-evidence';group.innerHTML='<div class="dustbin-evidence-head"><div><span class="label">CONNECTED EMBEDDED SYSTEM · LEVELS 1–4</span><h3>Smart Dustbin IoT System</h3></div>'+(document.getElementById('case-content')?'':'<a class="case-link" href="case-study.html?project=iot">Full case study ↗</a>')+'</div><div class="dustbin-evidence-pair"></div>';grid.insertBefore(group,cards[0]);const pair=group.querySelector('.dustbin-evidence-pair');cards.forEach(card=>{card.removeAttribute('data-appear');card.classList.remove('appear-ready','entered');pair.append(card)})})}
+ groupEvidence();
+ const grid=document.getElementById('project-grid');
+ if(grid){const labelProject=()=>{for(const card of grid.querySelectorAll('.project-card')){if(card.querySelector('h3')?.textContent==='Smart Dustbin IoT System'){const label=card.querySelector('.label');const name='CONNECTED EMBEDDED SYSTEM · LEVELS 1–4';if(label&&label.textContent!==name)label.textContent=name}}};labelProject();new MutationObserver(labelProject).observe(grid,{childList:true,subtree:true})}
+})();
