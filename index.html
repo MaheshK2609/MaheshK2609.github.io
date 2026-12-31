@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="portfolio-enhancements.css">
 <script defer src="app.js"></script>
 <script defer src="portfolio-enhancements.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&amp;display=swap">
+<style>
+/* Classical serif lettering for the portfolio owner's name only. */
+.hero h1{font-family:"Cinzel",Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(48px,5.8vw,87px);line-height:1.08;letter-spacing:-.025em;text-transform:uppercase;font-synthesis:none}
+.hero h1 .cursor{font-family:inherit;font-size:.58em;letter-spacing:0}
+@media(max-width:760px){.hero h1{font-size:clamp(46px,10vw,76px);line-height:1.09}}
+@media(max-width:370px){.hero h1{font-size:40px}}
+</style>
 </head>
 <body>
 <div id="boot-sequence" class="boot-overlay" role="dialog" aria-modal="true" aria-label="Portfolio startup animation" hidden><div class="boot-shell"><p>// FIRMWARE PORTFOLIO · STARTUP</p><h2>MK / BOOT.</h2><ul class="boot-status"><li style="--boot-delay:100ms">Core initialized</li><li style="--boot-delay:360ms">Peripherals mapped</li><li style="--boot-delay:650ms">Projects ready</li></ul><div class="boot-progress" aria-hidden="true"><i></i></div><button id="boot-skip" class="micro-btn" type="button">Skip intro</button></div></div>
