@@ -50,6 +50,78 @@
 <section id="contact" class="section wrap contact"><div><p class="eyebrow">// CONNECT</p><h2>Let's talk firmware<span>.</span></h2><p>Interested in embedded development, automotive electronics, and real-time systems opportunities.</p><a class="btn primary" href="mailto:maheshkachave300@gmail.com">Send me an email</a></div><div class="contact-links"><a href="https://github.com/MaheshK2609" target="_blank" rel="noopener noreferrer"><span>GitHub</span><small>github.com/MaheshK2609</small></a><a href="https://www.linkedin.com/in/mahesh-kachave-57894728a" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><small>LinkedIn profile</small></a><button id="copy-email"><span>Email</span><small>maheshkachave300@gmail.com</small><span class="copy-label">Copy</span></button><span id="copy-feedback" role="status"></span></div></section>
 </main>
 <footer><div class="wrap footer"><span>© <span id="year">2026</span> Mahesh Kachave</span><span class="mono">BUILT FOR HARDWARE PEOPLE</span><a href="#home">Back to top ↑</a></div></footer>
-<dialog id="project-dialog"><div class="dialog-top"><span class="mono">PROJECT FILE</span><button id="close-dialog" aria-label="Close project details">×</button></div><div id="dialog-content"></div></dialog>
-<script></script>
+<dialog id="project-dialog"><div class="dialog-top"><span class="mono">PROJECT FILE</span><button id="close-dialog" aria-label="Close project details">×</button></div><div id="dialog-content"></div></dialog><script>
+// Hand-inked accent: independent of the STM32 simulator and its styles.
+document.addEventListener('DOMContentLoaded', () => {
+  const role = document.querySelector('.hero-copy .role');
+  if (!role) return;
+  const style = document.createElement('style');
+  style.textContent = `
+    .ink-note {display:inline-flex;align-items:center;gap:9px;background:none;color:#ff8958;border:0;padding:0 4px 0 0;margin:0 0 12px;max-width:100%;cursor:pointer;text-align:left;vertical-align:middle}
+    .ink-note svg {width:181px;height:47px;display:block;overflow:visible}
+    .ink-note .ink-stroke {fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .ink-note .ink-underline {stroke-width:1.05;opacity:.72}
+    .ink-note .ink-pen {opacity:0;pointer-events:none;transition:opacity .18s}
+    .ink-note.is-writing .ink-pen {opacity:1}
+    .ink-note .ink-replay {width:16px;height:16px;opacity:0;color:#aa8270;transition:opacity .2s}
+    .ink-note:hover .ink-replay,.ink-note:focus-visible .ink-replay {opacity:1}
+    .ink-note:focus-visible {outline:1px dashed #ff8958;outline-offset:5px}
+    @media (hover:none) {.ink-note .ink-replay {opacity:.8}}
+    @media (prefers-reduced-motion:reduce) {.ink-note .ink-pen,.ink-note .ink-replay {display:none!important}}
+  `;
+  document.head.append(style);
+  const note = document.createElement('button');
+  note.type = 'button'; note.className = 'ink-note';
+  note.setAttribute('aria-label','Bit by bit. Replay handwriting'); note.title = 'Replay handwriting';
+  note.innerHTML = `<svg viewBox="0 0 167 44" aria-hidden="true" focusable="false">
+    <g>
+    <path class="ink-stroke" d="M8 27 Q11 16 13 7 Q15 2 17 5 Q19 10 13 20 L10 30 Q13 20 19 20 Q25 20 22 27 Q19 34 12 31 L27 29"/>
+    <path class="ink-stroke" d="M29 20 Q27 28 29 31 Q32 33 36 28"/><path class="ink-stroke" d="M31 14 l.4 -.7"/>
+    <path class="ink-stroke" d="M43 9 Q39 18 38 26 Q37 33 43 31 L48 28"/><path class="ink-stroke" d="M34 19 Q42 17 49 18"/>
+    <path class="ink-stroke" d="M60 27 Q63 16 65 7 Q67 2 69 5 Q71 10 65 20 L62 30 Q65 20 71 20 Q77 20 74 27 Q71 34 64 31 L79 29"/>
+    <path class="ink-stroke" d="M82 19 Q79 27 82 29 Q85 32 91 22 L94 18 Q90 29 87 36 Q84 42 80 39 Q76 36 86 32 L98 27"/>
+    <path class="ink-stroke" d="M109 27 Q112 16 114 7 Q116 2 118 5 Q120 10 114 20 L111 30 Q114 20 120 20 Q126 20 123 27 Q120 34 113 31 L128 29"/>
+    <path class="ink-stroke" d="M130 20 Q128 28 130 31 Q133 33 137 28"/><path class="ink-stroke" d="M132 14 l.4 -.7"/>
+    <path class="ink-stroke" d="M144 9 Q140 18 139 26 Q138 33 144 31 L150 27"/><path class="ink-stroke" d="M135 19 Q143 17 151 18"/>
+    <path class="ink-stroke" d="M154 30 l.3 -.7"/>
+    <path class="ink-stroke ink-underline" d="M9 38 Q70 34 151 37 Q156 38 161 35"/>
+    </g><g class="ink-pen"><g transform="rotate(32)"><path d="M-2 -5 L0 0 L2 -5 Z" fill="#ffe4d2"/><rect x="-2" y="-23" width="4" height="18" rx="1" fill="#ff8958" stroke="#f4b394" stroke-width=".5"/><path d="M-2 -19 H2" stroke="#442a1f" stroke-width="2"/></g></g>
+  </svg><svg class="ink-replay" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7a6.2 6.2 0 1 1 1 7M4 3v4h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  role.after(note);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const strokes = [...note.querySelectorAll('.ink-stroke')].map(el=>({el,length:el.getTotalLength()}));
+  const pen = note.querySelector('.ink-pen');
+  const total = strokes.reduce((n,s)=>n+s.length,0);
+  let frame = 0, played = false;
+  const finish = () => {cancelAnimationFrame(frame);strokes.forEach(({el})=>{el.style.removeProperty('stroke-dasharray');el.style.removeProperty('stroke-dashoffset')});note.classList.remove('is-writing')};
+  function write() {
+    finish(); played = true;
+    if (reduced.matches) return;
+    strokes.forEach(({el,length})=>{el.style.strokeDasharray=length+' '+length;el.style.strokeDashoffset=length});
+    note.classList.add('is-writing');
+    let start;
+    function draw(now) {
+      if (reduced.matches) {finish();return}
+      if (start===undefined) start=now;
+      const distance=Math.min(1,(now-start)/2200)*total;
+      let remaining=distance,current=null;
+      for (const s of strokes) {
+        const amount=Math.max(0,Math.min(s.length,remaining));
+        s.el.style.strokeDashoffset=s.length-amount;
+        if (remaining>=0 && remaining<=s.length) current=s.el.getPointAtLength(amount);
+        remaining-=s.length;
+      }
+      if (current) pen.setAttribute('transform','translate('+current.x+' '+current.y+')');
+      if (distance<total) frame=requestAnimationFrame(draw);else finish();
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  note.addEventListener('click',write);
+  const boot=document.getElementById('boot-sequence');
+  const begin=()=>{if(played)return;if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();if(!played)write()}},{threshold:.5});observer.observe(note)}else write()};
+  // The boot script is registered before this callback runs.
+  if(boot&&!boot.hidden){const watcher=new MutationObserver(()=>{if(boot.hidden){watcher.disconnect();begin()}});watcher.observe(boot,{attributes:true,attributeFilter:['hidden']})}else begin();
+  reduced.addEventListener?.('change',()=>{if(reduced.matches)finish()});
+});
+</script>
 </body></html>
